@@ -30,3 +30,13 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# --- Custom Project Overrides ---
+
+# Compiled application binary (built using 'go build .')
+text-formatter
+text-formatter.exe
+
+# Local transient text output generated during testing
+examples/output.txt
+*.out
