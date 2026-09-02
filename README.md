@@ -1,4 +1,3 @@
-```markdown
 # Text Auto-Formatter & Semantic Parser
 
 A robust, stream-oriented text processing utility written in Go. The application dynamically scans text streams to clean typography spacing, automatically normalize English indefinite articles (`a` vs `an`), and evaluate inline runtime macro tokens (such as base conversions and lookback scoping adjustments).
@@ -17,7 +16,6 @@ A robust, stream-oriented text processing utility written in Go. The application
 
 The codebase is strictly modularized by domain responsibility following standard software engineering design patterns:
 
-```text
 go_text_processor/
 ├── examples/
 │   ├── input.txt         # Raw source sample containing format macros
@@ -32,10 +30,6 @@ go_text_processor/
 ├── LICENSE               # MIT Legal terms and distribution permissions
 └── README.md             # Documentation storefront
 
-```
-
----
-
 ## 🛠️ Macro Reference Engine
 
 | Command Tag | Function Scope Description | Code Sample Input | Target Transformed Output |
@@ -48,28 +42,18 @@ go_text_processor/
 | `(up, n)` | Upper-cases previous `n` tokens in place | `go long way (up, 2)` | `go LONG WAY` |
 | `(cap, n)` | Capitalizes previous `n` tokens in place | `the open source (cap, 2)` | `the Open Source` |
 
----
-
 ## 📦 Installation & System Build
 
 Verify that you have [Go installed on your machine](https://go.dev/doc/install) (v1.18+ recommended).
 
 1. Clone this repository to your environment:
 
-```bash
-   git clone https://github.com/dsunday05034-crypto/go_text_processor.git
-   cd go_text_processor
-
-```
+git clone https://github.com/dsunday05034-crypto/go_text_processor.git
+cd go_text_processor
 
 2. Compile your binary executable target:
 
-```bash
-   go build -o text-formatter .
-
-```
-
----
+go build -o text-formatter .
 
 ## 💻 Execution & Usage Rules
 
@@ -79,10 +63,7 @@ The compiled binary operates natively across file pathways, explicit terminal da
 
 Provide explicit source and destination file paths as command arguments:
 
-```bash
 ./text-formatter examples/input.txt examples/output.txt
-
-```
 
 ### Method B: Stream & Pipe Mode
 
@@ -90,58 +71,36 @@ Omit arguments to run the engine in streaming pipeline mode via standard input (
 
 **1. Process a file and output straight to the Terminal screen:**
 
-```bash
 ./text-formatter < examples/input.txt
-
-```
 
 **2. Process a file and save to a new file:**
 
-```bash
 cat examples/input.txt | ./text-formatter > examples/output.txt
-
-```
 
 **3. Inline Terminal Testing:**
 
-```bash
 echo "it (cap) was the best of times (up)" | ./text-formatter
 # Output: It was the best of TIMES
-
-```
 
 **4. Interactive Live Mode:**
 Run the binary without any arguments to type strings directly into the console. Press `Enter` to process a line dynamically, and press `Ctrl + D` to cleanly exit:
 
-```bash
 ./text-formatter
-
-```
 
 ### Verification with Provided Samples
 
 To check the system's processing capabilities against comprehensive edge cases, run the engine on the standard input payload and run a diff against the baseline gold standard file:
 
-```bash
 ./text-formatter examples/input.txt examples/output.txt
 diff examples/output.txt examples/expected.txt
 
-```
-
 *If the `diff` utility executes cleanly with no console returns, your application is parsing transformations with 100% accurate alignment.*
-
----
 
 ## 🧪 Verification & Testing
 
 The validation layers are run against a matrix of edge cases using standard table-driven test configurations. Execute the complete test suite by calling:
 
-```bash
 go test -v ./...
-
-```
-
----
 
 ## ✍️ Author
 
@@ -149,12 +108,6 @@ go test -v ./...
 
 * GitHub: [@dsunday05034-crypto](https://github.com/dsunday05034-crypto)
 
----
-
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
-
-```
-
-```
